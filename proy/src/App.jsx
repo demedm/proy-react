@@ -12,6 +12,7 @@ import Registro from "./componentes/Registro/Registro";
 import ProtectedRoute from "./componentes/ProtectedRoute/ProtectedRoute";
 import AccesoDenegado from "./componentes/AccesoDenegado/AccesoDenegado";
 import Perfil from "./componentes/Perfil/Perfil";
+import Inicio from "./componentes/Inicio/Inicio";
 
 function App() {
   return (
@@ -19,7 +20,7 @@ function App() {
       <Route element={<Layout />}>
         <Route
           path='/'
-          element={<h1>Inicio</h1>}
+          element={<Inicio />}
         />
         <Route
           path='/productos'

@@ -1,0 +1,7 @@
+
+.titulo {
+    text-align: center;
+    font-family: var(--font-tittles);
+    color: var(--color-text);
+    padding: 1.5rem;
+}

@@ -1,0 +1,59 @@
+
+.carrusel {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+    --ancho-card: 20rem;
+    --separacion: 1rem;
+}
+
+.pista {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--ancho-card);
+    gap: var(--separacion);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 1rem 0;
+    -ms-overflow-style: none; 
+    scrollbar-width: none;
+}
+
+.pista::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    padding: 0 0 1rem 1rem;
+}
+
+.boton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.izquierda { 
+    left: 0;
+}
+
+.derecha { 
+    right: 0;
+}

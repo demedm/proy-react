@@ -5,7 +5,7 @@ import { collection, getDocs } from 'firebase/firestore';
 import { db } from "../../../../firebase/config";
 import { readProductos } from "../../../../services/productosService";
 
-function ItemProductoListContainer({ Mensaje}) {
+function ItemProductoListContainer({ Mensaje, soloOfertas = false }) {
     const [items, setProductos] = useState([]);
 
     const [error, setError] = useState(null);
@@ -25,7 +25,7 @@ function ItemProductoListContainer({ Mensaje}) {
             .finally(() => {
                 setCargando(false);
             });
-    }, []);
+    }, [soloOfertas]);
 
     if (cargando) {
         return <p className={styles.mensaje}>Cargando recursos, por favor espere...</p>;
