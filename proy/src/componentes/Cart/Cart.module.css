@@ -1,0 +1,27 @@
+
+.contenedorCarrito {
+    padding: 2rem 2rem;
+    font-family: var(--font-main);
+}
+
+.titulo {
+    text-align: center;
+    background-color: var(--color-secondary);
+}
+
+.vaciar {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    border-color: var(--color-border);
+    background-color: var(--color-light);
+    cursor: pointer;
+    transition: var(--transition);
+
+    &:hover {
+        background-color: var(--color-secondary);
+    }
+}
+
+.contenedorItems {
+    padding: 1rem;
+}

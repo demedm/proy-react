@@ -1,16 +1,17 @@
 import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
+import { Outlet } from "react-router-dom"; // lugar donde react redenriza las rutas hijas
 
-function Layout({children}) // children prop especial
+function Layout()
 {
     return(
-        <>
+        <div>
             <Header />
             <main>
-                {children}
+                <Outlet />
             </main>
             <Footer/>
-        </>
+        </div>
     )
 }
 

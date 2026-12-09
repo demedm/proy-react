@@ -13,5 +13,6 @@
 .mensaje {
     font-family: var(--font-main);
     text-align: center;
-    color: var(--color-text);
+    color: var(--color-text-lighter);
+    font-weight: bold;
 }

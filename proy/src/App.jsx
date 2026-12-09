@@ -1,20 +1,81 @@
 import "./App.css";
 import Layout from "./componentes/Layout/Layout";
 import ItemProductoListContainer from "./componentes/Card/ItemListContainer/Productos/ItemListContainer";
-import FormularioProducto from "./componentes/Formulario/FormularioProducto";
 import FormmularioContainer from "./componentes/FormularioContainer/FormularioContainer";
+import { Routes, Route } from "react-router-dom";
+import ItemEquipoListContainer from "./componentes/Card/ItemListContainer/Equipo/ItemListContainer";
+import Cart from "./componentes/Cart/Cart";
+import Gestion from "./componentes/Gestion/Gestion";
+import ItemDetalle from "./componentes/ItemDetalle/ItemDetalle";
+import Login from "./componentes/Login/Login";
+import Registro from "./componentes/Registro/Registro";
+import ProtectedRoute from "./componentes/ProtectedRoute/ProtectedRoute";
+import AccesoDenegado from "./componentes/AccesoDenegado/AccesoDenegado";
+import Perfil from "./componentes/Perfil/Perfil";
 
 function App() {
-  return(
-    <Layout>
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route
+          path='/'
+          element={<h1>Inicio</h1>}
+        />
+        <Route
+          path='/productos'
+          element={<ItemProductoListContainer />}
+        />
+        <Route
+          path='/nosotros'
+          element={<ItemEquipoListContainer />}
+        />
+        <Route
+          path='/productos/nuevo'
+          element={<FormmularioContainer />}
+        />
+        <Route
+          path='/productos/:id'
+          element={<ItemDetalle />}
+        />
+        <Route
+          path='/carrito'
+          element={<Cart />}
+        />
+        <Route
+          path='/gestion'
+          element={
+            <ProtectedRoute rolesPermitidos={["admin"]}>
+              <Gestion />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path='/login'
+          element={<Login />}
+        />
+        <Route
+          path='/registro'
+          element={<Registro />}
+        />
+        <Route
+          path="/perfil"
+          element={
+            <ProtectedRoute>
+              <Perfil />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path='/acceso-denegado'
+          element={<AccesoDenegado />}
+        />
+        <Route
+          path="*"
+          element={<h1>Página no encontrada</h1>}
+        />
+      </Route>
+    </Routes>
 
-      <section className="productos">
-        <ItemProductoListContainer Mensaje="Productos Destacados"/>
-      </section>
-
-      <FormmularioContainer/>
-
-    </Layout>
   )
 }
 

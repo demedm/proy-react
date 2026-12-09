@@ -33,19 +33,17 @@
     border-radius: 50%;
 }
 
-.contenedorCarrito {
-    background-color: var(--color-secondary);
-}
-
 .enlaceCarrito {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
     font-family: var(--font-tittles);
-    width: 100%;
     padding: 1rem;
-    border-radius: var(--radius-md);
     background-color: var(--color-secondary);
     color: var(--color-light);
     font-weight: 700;
-    cursor: pointer;
     transition: var(--transition);
     margin-top: 20px;
     text-decoration: none;
@@ -53,6 +51,10 @@
     &:hover {
         background-color: var(--color-primary);
     }
+}
+
+.spanItemsCarrito {
+    color: var(--color-light);
 }
 
 .nav {
@@ -73,7 +75,6 @@
     gap: 2rem;
     list-style: none;
     margin: 0.5rem 0;
-    padding: 0;
 }
 
 .listaElemento {
@@ -101,4 +102,25 @@
         &:hover::after {
             width: 100%;
         }
+}
+
+.botonSesion {
+    border: none;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-secondary);
+    color: var(--color-light);
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-main);
+
+    &:hover {
+        background-color: var(--color-primary);
+    }
+}
+
+.mensajeBienvenida {
+    text-decoration: none;
+    position: relative;
 }

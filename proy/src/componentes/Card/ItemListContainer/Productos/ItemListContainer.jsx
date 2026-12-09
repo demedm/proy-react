@@ -1,24 +1,23 @@
 import ItemProductoList from "../../ItemList/Productos/ItemList";
 import styles from "./ItemListContainer.module.css";
 import { useState, useEffect } from 'react';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from "../../../../firebase/config";
+import { readProductos } from "../../../../services/productosService";
 
 function ItemProductoListContainer({ Mensaje}) {
-    const [items, setItems] = useState([]);
+    const [items, setProductos] = useState([]);
 
     const [error, setError] = useState(null);
 
     const [cargando, setCargando] = useState(true);
 
     useEffect(() => {
-        fetch('/data/productos.json')
-            .then((respuesta) => {
-                if (!respuesta.ok) {
-                    throw new Error('No se pudo cargar la información.');
-                }
-                return respuesta.json();
-            })
-            .then((datos) => {
-                setItems(datos);
+        readProductos()
+            .then((resp) => {
+                setProductos(
+                    resp
+                );
             })
             .catch((error) => {
                 setError(error.message);
@@ -29,10 +28,10 @@ function ItemProductoListContainer({ Mensaje}) {
     }, []);
 
     if (cargando) {
-        return <p>Cargando recursos, por favor espere...</p>;
+        return <p className={styles.mensaje}>Cargando recursos, por favor espere...</p>;
     }
     if (error) {
-        return <p>Error: {error}</p>;
+        return <p className={styles.mensaje}>Error: {error}</p>;
     }
 
     return (

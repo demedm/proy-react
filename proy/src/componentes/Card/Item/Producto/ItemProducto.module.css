@@ -49,17 +49,12 @@
     text-transform: uppercase;
 }
 
-.stockProducto {}
 
 .contenedorContador {
     display: flex;
     gap: 10px;
     justify-content: left;
     margin: 10px 0;
-}
-
-.botonContador {
-
 }
 
 .botonCarrito {

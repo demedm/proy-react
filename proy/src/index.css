@@ -12,7 +12,10 @@
   --color-light: #ffffff;
   --color-background: #f3f4f6;
   --color-text: #374151;
+  --color-text-lighter: #787575;
   --color-border: #d1d5db;
+  --color-rojo: #c02b55;
+  --color-rojo-secundario: #952343;  
 
   --shadow: 0 2px 8px rgba(58, 58, 58);
 

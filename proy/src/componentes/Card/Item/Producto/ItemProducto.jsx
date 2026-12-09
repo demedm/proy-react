@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "./ItemProducto.module.css";
+import {useCart} from "../../../../context/Cart/CartContext";
 
 function ItemProducto({ nombre, precio, stock, imagen }) {
     const [cantidad, setCantidad] = useState(0);
@@ -14,8 +15,13 @@ function ItemProducto({ nombre, precio, stock, imagen }) {
         }
     }
 
+    const { addToCart } = useCart();
     const agregarCarrito = () => {
-        alert(`${cantidad} unidades de ${nombre} agregado al carrito!`);
+        addToCart(
+            {nombre, precio, imagen, stock},
+            cantidad
+        );
+        alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
     }
 
     const [esFavorito, setFavorito] = useState(false);

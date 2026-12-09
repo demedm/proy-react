@@ -1,6 +1,8 @@
 import ItemEquipoList from "../../ItemList/Equipo/ItemList";
 import styles from "./ItemListContainer.module.css";
 import { useState, useEffect } from 'react';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from "../../../../firebase/config";
 
 function ItemEquipoListContainer({ Mensaje }) {
     const [items, setItems] = useState([]);
@@ -10,23 +12,23 @@ function ItemEquipoListContainer({ Mensaje }) {
     const [cargando, setCargando] = useState(true);
 
     useEffect(() => {
-        fetch('/data/equipo.json')
-            .then((respuesta) => {
-                if (!respuesta.ok) {
-                    throw new Error('No se pudo cargar la información del equipo.');
-                }
-                return respuesta.json();
-            })
-            .then((datos) => {
-                setItems(datos);
-            })
-            .catch((error) => {
-                setError(error.message);
-            })
-            .finally(() => {
-                setCargando(false);
-            });
-    }, []);
+            const integrantesDB = collection(db, "integrantes")
+            
+            getDocs(integrantesDB)
+                .then((resp) => {
+                    setItems(
+                        resp.docs.map((doc) => {
+                            return { ...doc.data(), id: doc.id }
+                        })
+                    );
+                })
+                .catch((error) => {
+                    setError(error.message);
+                })
+                .finally(() => {
+                    setCargando(false);
+                });
+        }, []);
 
     if (cargando) {
         return <p>Cargando recursos, por favor espere...</p>;
