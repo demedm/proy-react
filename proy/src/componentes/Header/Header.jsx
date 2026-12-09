@@ -40,7 +40,7 @@ function Header() {
 
                 <nav className={styles.nav}>
                     <ul type="none" className={styles.listaNav}>
-                        <li className={styles.lista_elemento}>
+                        <li className={styles.listaElemento}>
                             <Link to="/" className={styles.enlace}>
                                 INICIO
                             </Link>

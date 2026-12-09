@@ -61,7 +61,7 @@
 .contenedorContador {
     display: flex;
     gap: 10px;
-    justify-content: left;
+    justify-content: center;
     margin: 10px 0;
 }
 

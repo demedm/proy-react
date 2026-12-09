@@ -21,6 +21,21 @@ function Inicio() {
 
     return (
         <>
+            <section className={styles.seccionPresentacion}>
+                <h1 className={styles.titulo}>
+                    <strong>♥ Bienvenido! ♥</strong>
+                </h1>
+                <div className={styles.cardBienvenida}>
+                    <img src="https://i.ibb.co/fGPhd0MT/Hello-Kitty-GIF.gif" alt="Hello Kitty dándote la bienvenida ♥" className={styles.imagenBienvenida} />
+                    <div className={styles.contenedorTextoBienvenida}>
+                        <p className={styles.mensajeBienvenida}>
+                            <strong>En MinisPlushies podrás encontrar los peluches más hermosos</strong>
+                        </p>
+                        <br/>
+                        <p className={styles.subMensajeBienvenida}><strong>Te animamos a descubrir nuestros productos seleccionados con amor ♥</strong></p>
+                    </div>
+                </div>
+            </section>
             <h1 className={styles.titulo}>¡Ofertas imperdibles!</h1>
             <Carrusel items={ofertas} />
         </>
