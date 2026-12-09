@@ -9,6 +9,21 @@ function Header() {
     const totalItems = getCartQuantity();
     const { user, logout } = useAuth();
 
+    const linkSesion = (
+        <>
+        <li className={styles.listaElemento}>
+            <Link to="/login" className={styles.enlace}>
+                ♥ INICIAR SESIÓN ♥
+            </Link>
+        </li>
+        <li className={styles.listaElemento}>
+            <Link to="/registro" className={styles.enlace}>
+                ♥ REGISTRO ♥
+            </Link>
+        </li>
+        </>
+    );
+
     return (
         <header className={styles.header}>
             <div className={styles.contenedorCarrito}>
@@ -38,16 +53,11 @@ function Header() {
                         </li>
 
                         <li className={styles.listaElemento}>
-                            <Link to="#" className={styles.enlace}>
-                                RESEÑAS
-                            </Link>
-                        </li>
-
-                        <li className={styles.listaElemento}>
                             <Link to="/nosotros" className={styles.enlace}>
                                 CONTACTO
                             </Link>
                         </li>
+
                         {user ? (<>
                             {user.rol === "admin" && (
                                 <li className={styles.listaElemento}>
@@ -64,11 +74,7 @@ function Header() {
                             </button>
 
                         </>) : (
-                            <li className={styles.listaElemento}>
-                                <Link to="/login" className={styles.enlace}>
-                                    ♥ INICIAR SESIÓN ♥
-                                </Link>
-                            </li>
+                            linkSesion
                         )}
                     </ul>
                 </nav>

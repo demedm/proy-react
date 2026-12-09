@@ -28,6 +28,8 @@ function Login() {
 
     return (
         <form className={styles.form} onSubmit={handleLogin}>
+            <h1 className={styles.titulo}>♥ Inicio de Sesión ♥</h1>
+
             <div className={styles.seccionForm}>
                 <label className={styles.labelForm} htmlFor='email'>
                     Email
