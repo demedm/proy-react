@@ -5,6 +5,7 @@ export const CartProvider = ({children}) => {
     const [cart, setCart] = useState([]);
 
     const addToCart = (product, quantity) => {
+        console.log("agregando:", product, "cantidad:", quantity);
         const itemInCart = cart.find(item => item.id === product.id); // caso 1
 
         if (itemInCart) { // caso 2 

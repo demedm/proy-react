@@ -2,7 +2,7 @@ import { useState } from "react";
 import styles from "./ItemProducto.module.css";
 import {useCart} from "../../../../context/Cart/CartContext";
 
-function ItemProducto({ nombre, precio, stock, imagen }) {
+function ItemProducto({ id, nombre, precio, stock, imagen }) {
     const [cantidad, setCantidad] = useState(0);
     const incrementar = () => {
         if (cantidad < stock) {
@@ -18,7 +18,7 @@ function ItemProducto({ nombre, precio, stock, imagen }) {
     const { addToCart } = useCart();
     const agregarCarrito = () => {
         addToCart(
-            {nombre, precio, imagen, stock},
+            { id, nombre, precio, imagen, stock },
             cantidad
         );
         alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito.`);
@@ -44,7 +44,7 @@ function ItemProducto({ nombre, precio, stock, imagen }) {
             <div className={styles.contenidoCard}>
 
                 <div className={styles.encabezado}>
-                    <button className="styles.favorito" onClick={agregarFavoritos}>
+                    <button className={styles.favorito} onClick={agregarFavoritos}>
                         {esFavorito ? ' ★ ' : ' ☆ '}
                     </button>
                     <h3 className={styles.nombreProducto}>{nombre}</h3>

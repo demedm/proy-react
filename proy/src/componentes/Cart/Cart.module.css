@@ -2,6 +2,7 @@
 .contenedorCarrito {
     padding: 2rem 2rem;
     font-family: var(--font-main);
+    align-self: center;
 }
 
 .titulo {
